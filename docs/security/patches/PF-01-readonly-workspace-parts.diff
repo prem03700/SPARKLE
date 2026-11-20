@@ -1,0 +1,19 @@
+--- /tmp/engine.orig.py	2026-11-17 15:19:43.778902680 +0530
++++ sparkle/execution/engine.py	2026-11-17 15:19:43.782890274 +0530
+@@ -50,7 +50,15 @@
+     """Handed to READ-only tools so a bug in a handler cannot mutate the workspace."""
+ 
+     _ALLOWED = frozenset(
+-        {"read_text", "list_dir", "iter_files", "snapshot_to", "workspace_id", "max_file_bytes"}
++        {
++            "read_text",
++            "list_dir",
++            "iter_files",
++            "snapshot_to",
++            "workspace_id",
++            "max_file_bytes",
++            "parts",  # lexical path validation only; needed by read tools to normalise paths
++        }
+     )
+ 
+     def __init__(self, workspace: Workspace):

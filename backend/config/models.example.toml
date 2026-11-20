@@ -1,0 +1,37 @@
+# Example override: set SPARKLE_INTEL_MODELS_CONFIG_PATH=/path/to/models.toml
+# Replaces (does not merge with) the built-in profiles. Fallbacks must reference profiles
+# defined in this file; unknown ids fail startup.
+
+[[models]]
+id = "qwen3-8b-reason"
+provider = "ollama"
+provider_model = "qwen3:8b"
+categories = ["general_reasoning", "research", "planning"]
+context_window = 8192        # working window sent as num_ctx (memory cost!)
+max_output_tokens = 4096     # must be < context_window
+temperature = 0.6
+think = true                 # thinking tokens count against max_output_tokens
+keep_alive = "10m"
+priority = 10                # lower = preferred
+fallbacks = ["qwen3-8b-fast"]  # explicit, ordered failover targets; nothing implicit
+
+[[models]]
+id = "qwen3-8b-fast"
+provider = "ollama"
+provider_model = "qwen3:8b"
+categories = ["classification", "general_reasoning", "planning"]
+context_window = 4096
+max_output_tokens = 512
+temperature = 0.0
+think = false
+priority = 20
+
+[[models]]
+id = "nomic-embed"
+provider = "ollama"
+provider_model = "nomic-embed-text"
+categories = ["embeddings"]
+context_window = 2048
+max_output_tokens = 1
+supports_structured_output = false
+embedding_dimensions = 768

@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sparkle-gen4-backend"
+version = "0.1.0"
+description = "SPARKLE Gen 4 local-first personal AI operating ecosystem backend"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "uvicorn[standard]>=0.30,<1.0",
+  "pydantic-settings>=2.5,<3.0",
+  "sqlalchemy>=2.0,<3.0",
+  "alembic>=1.13,<2.0",
+  "httpx>=0.27,<1.0",
+  "jsonschema>=4.23,<5.0",
+  "pypdf>=6.0,<8.0"
+]
+
+[project.optional-dependencies]
+# Optional vector-search accelerator. Without it, sparkle.search.vectors falls back to
+# pure-Python brute force (identical results, slower at scale).
+vector = [
+  "numpy>=2.0,<3.0"
+]
+dev = [
+  "pytest>=8.3,<9.0",
+  "anyio>=4.4,<5.0",
+  "ruff>=0.6,<1.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sparkle*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "live: requires a running local Ollama (set SPARKLE_LIVE_OLLAMA=1)"
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends"]

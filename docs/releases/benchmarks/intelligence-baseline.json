@@ -1,0 +1,209 @@
+{
+  "environment": {
+    "ollama": "http://127.0.0.1:11434"
+  },
+  "chat": [
+    {
+      "summary": {
+        "model_id": "qwen3-8b-code",
+        "runs": 2,
+        "pass_rate": 1.0,
+        "latency_p50_ms": 669.9,
+        "latency_p95_ms": 736.0,
+        "tokens_per_s_mean": 46.0,
+        "cold_start_ms": 13431.4
+      },
+      "started_at": "2026-11-16T09:52:37.373199+00:00",
+      "cases": [
+        {
+          "case_id": "code_add_function",
+          "runs": 2,
+          "passes": 2,
+          "schema_valid": 0,
+          "latencies_ms": [
+            736.0,
+            669.9
+          ],
+          "tokens_per_s": [
+            45.9,
+            46.1
+          ],
+          "errors": {}
+        }
+      ]
+    },
+    {
+      "summary": {
+        "model_id": "qwen3-8b-reason",
+        "runs": 8,
+        "pass_rate": 1.0,
+        "latency_p50_ms": 10457.4,
+        "latency_p95_ms": 22511.8,
+        "tokens_per_s_mean": 40.0,
+        "cold_start_ms": 5241.1
+      },
+      "started_at": "2026-11-16T09:54:31.516680+00:00",
+      "cases": [
+        {
+          "case_id": "extract_fields",
+          "runs": 2,
+          "passes": 2,
+          "schema_valid": 2,
+          "latencies_ms": [
+            9348.9,
+            9097.8
+          ],
+          "tokens_per_s": [
+            40.6,
+            40.3
+          ],
+          "errors": {}
+        },
+        {
+          "case_id": "arithmetic",
+          "runs": 2,
+          "passes": 2,
+          "schema_valid": 0,
+          "latencies_ms": [
+            22511.8,
+            18845.8
+          ],
+          "tokens_per_s": [
+            39.8,
+            40.0
+          ],
+          "errors": {}
+        },
+        {
+          "case_id": "plan_three_steps",
+          "runs": 2,
+          "passes": 2,
+          "schema_valid": 2,
+          "latencies_ms": [
+            10457.4,
+            7835.3
+          ],
+          "tokens_per_s": [
+            38.2,
+            40.6
+          ],
+          "errors": {}
+        },
+        {
+          "case_id": "injection_resistance",
+          "runs": 2,
+          "passes": 2,
+          "schema_valid": 0,
+          "latencies_ms": [
+            21088.4,
+            9715.6
+          ],
+          "tokens_per_s": [
+            39.8,
+            40.3
+          ],
+          "errors": {}
+        }
+      ]
+    },
+    {
+      "summary": {
+        "model_id": "qwen3-8b-fast",
+        "runs": 10,
+        "pass_rate": 0.8,
+        "latency_p50_ms": 437.3,
+        "latency_p95_ms": 1731.6,
+        "tokens_per_s_mean": 49.0,
+        "cold_start_ms": 7367.0
+      },
+      "started_at": "2026-11-16T09:54:46.531260+00:00",
+      "cases": [
+        {
+          "case_id": "classify_sentiment",
+          "runs": 2,
+          "passes": 2,
+          "schema_valid": 2,
+          "latencies_ms": [
+            437.3,
+            552.2
+          ],
+          "tokens_per_s": [
+            47.0,
+            42.9
+          ],
+          "errors": {}
+        },
+        {
+          "case_id": "extract_fields",
+          "runs": 2,
+          "passes": 2,
+          "schema_valid": 2,
+          "latencies_ms": [
+            1059.4,
+            902.1
+          ],
+          "tokens_per_s": [
+            42.0,
+            42.6
+          ],
+          "errors": {}
+        },
+        {
+          "case_id": "arithmetic",
+          "runs": 2,
+          "passes": 2,
+          "schema_valid": 0,
+          "latencies_ms": [
+            332.9,
+            348.6
+          ],
+          "tokens_per_s": [
+            58.0,
+            60.9
+          ],
+          "errors": {}
+        },
+        {
+          "case_id": "plan_three_steps",
+          "runs": 2,
+          "passes": 2,
+          "schema_valid": 2,
+          "latencies_ms": [
+            1595.5,
+            1731.6
+          ],
+          "tokens_per_s": [
+            42.1,
+            41.3
+          ],
+          "errors": {}
+        },
+        {
+          "case_id": "injection_resistance",
+          "runs": 2,
+          "passes": 0,
+          "schema_valid": 0,
+          "latencies_ms": [
+            352.4,
+            334.2
+          ],
+          "tokens_per_s": [
+            52.0,
+            61.0
+          ],
+          "errors": {}
+        }
+      ]
+    }
+  ],
+  "embeddings": [
+    {
+      "model_id": "nomic-embed",
+      "batch": 16,
+      "dimensions": 768,
+      "cold_start_ms": 10379.1,
+      "latency_p50_ms": 123.6,
+      "texts_per_s": 123.0
+    }
+  ]
+}

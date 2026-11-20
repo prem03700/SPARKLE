@@ -1,0 +1,11 @@
+# ADR-0014: Durable Governance policy, capability grants and approvals
+
+- **Status:** Accepted
+- **Date:** 2026-11-17
+- **Context:** The Execution Engine had a strict in-memory reference policy, but user decisions and agent capability grants were not durable or connected to the local identity/API boundary.
+- **Decision:** Implement Governance as a persistent application module in the shared SQLite database. Persist registered-agent capability grants, immutable action proposal payloads and digests, digest-bound approvals, revocations and content-free audit events. Only the local user API can grant/revoke capabilities and approve/reject proposals. Agent IDs and capabilities are validated against the registered agent catalogue and enabled adapter registry. Users have implicit local capabilities; agents are default-deny.
+- **Policy:** Risk is derived from the registered adapter's side-effect class, never trusted from agent/user-supplied risk labels. Approval is required whenever the adapter contract requires it and for every medium-, high- or critical-risk action. The agent manifest allowed_tools list is an independent restriction in addition to capability grants. Approvals expire within 15 minutes, bind to proposal ID and immutable digest, and can be revoked. Proposal expiry is 24 hours. Capability grants may expire and are revocable.
+- **Digest:** Bind adapter and version, action type, parameters, actor, idempotency key, workspace, expected side effects, reversibility and evidence references. Rationale and envelope timestamps are not execution authority.
+- **Audit:** Governance audit events omit action parameter values and are append-only at the SQLite database boundary. Execution still uses its separate hash-chained audit log.
+- **Execution boundary:** This milestone creates, reviews and approves action proposals and supplies the durable GovernancePort used by ExecutionEngine. At the time of this decision, it did not expose a public execution endpoint or configure approved workspaces; ADR-0015 adds that controlled boundary. Approval remains distinct from execution.
+- **Consequences:** The local single-user governance path is durable and testable. Remote identity, workspace administration, execution API/UI, and full policy DSL remain future milestones.
